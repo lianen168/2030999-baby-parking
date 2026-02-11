@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2030999.baby - 爱你想你，久久久</title>
+    <style>
+        :root {
+            --primary-color: #ff4d6d;
+            --secondary-color: #ff8fa3;
+            --accent-color: #590d22;
+            --text-color: #2b2b2b;
+            --bg-color: #fff0f3;
+            --card-bg: rgba(255, 255, 255, 0.9);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Header & Typography --- */
+        header {
+            text-align: center;
+            padding: 4rem 1rem 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .domain-name {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800;
+            letter-spacing: -2px;
+            display: inline-block;
+        }
+
+        /* Effect 1: 2030999 - Heartbeat & Neon Pulse */
+        .part-num {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff0a54, #ff477e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: heartbeat 1.5s infinite ease-in-out;
+            text-shadow: 0 0 20px rgba(255, 10, 84, 0.3);
+        }
+
+        /* Effect 2: .baby - Soft Float & Gentle Grow */
+        .part-tld {
+            display: inline-block;
+            background: linear-gradient(120deg, #f72585, #7209b7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif; /* More playful font */
+            animation: floatBaby 3s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(255,10,84,0.1)); }
+            50% { transform: scale(1.05); filter: drop-shadow(0 0 10px rgba(255,10,84,0.4)); }
+        }
+
+        @keyframes floatBaby {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            margin-top: 1rem;
+            color: var(--accent-color);
+            font-weight: 300;
+            opacity: 0;
+            animation: fadeIn 2s forwards 0.5s;
+        }
+
+        /* --- Canvas Section --- */
+        #visual-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #fff0f3 0%, #ffccd5 100%);
+            margin-bottom: 2rem;
+        }
+        
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .visual-caption {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            font-size: 1rem;
+            color: var(--accent-color);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* --- 8 Major Fields Grid --- */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin: 3rem 0 2rem;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 77, 109, 0.2);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .card h3 {
+            margin: 0 0 0.5rem;
+            color: var(--accent-color);
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* --- Pricing & CTA --- */
+        .cta-section {
+            text-align: center;
+            padding: 5rem 1rem;
+            background: linear-gradient(180deg, rgba(255,240,243,0) 0%, rgba(255,204,213,0.3) 100%);
+        }
+
+        .price-tag {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            display: block;
+        }
+        
+        .price-tag span {
+            font-size: 1.5rem;
+            color: #666;
+            font-weight: 400;
+        }
+
+        .buy-btn {
+            background: linear-gradient(45deg, #ff4d6d, #ff0a54);
+            color: white;
+            padding: 1.2rem 3rem;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(255, 10, 84, 0.3);
+            display: inline-block;
+            font-weight: bold;
+        }
+
+        .buy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(255, 10, 84, 0.4);
+        }
+
+        /* --- Footer & Contact --- */
+        footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .contact-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .tooltip {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(0,0,0,0.8);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            display: none;
+            z-index: 1000;
+            animation: fadeInOut 2s forwards;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInOut { 
+            0% { opacity: 0; } 
+            10% { opacity: 1; } 
+            90% { opacity: 1; } 
+            100% { opacity: 0; } 
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="domain-name">
+            <span class="part-num">2030999</span><span class="part-tld">.baby</span>
+        </div>
+        <div class="tagline">爱你想你久久久 · 给未来的承诺</div>
+    </header>
+
+    <!-- Visual Container for "Lovers Holding Hands" Numbers Effect -->
+    <div id="visual-container">
+        <canvas id="loveCanvas"></canvas>
+        <div class="visual-caption">恋人牵手 · 时光流转</div>
+    </div>
+
+    <section>
+        <h2 class="section-title">✨ 8大领域：爱的无限可能 ✨</h2>
+        <div class="grid-container">
+            <!-- 1. 数字传承 -->
+            <div class="card">
+                <span class="card-icon">🧬</span>
+                <h3>数字传承 (Digital Legacy)</h3>
+                <p>2030代表未来，999代表永恒。这是给孩子或爱人最独特的数字资产，将家族的爱意在区块链时代永久传承。</p>
+            </div>
+            <!-- 2. 爱的见证 -->
+            <div class="card">
+                <span class="card-icon">💍</span>
+                <h3>爱的见证 (Love Witness)</h3>
+                <p>用“爱你想你久久久”作为婚礼网站、求婚页面或恋爱纪念馆的入口，刻录每一个甜蜜瞬间。</p>
+            </div>
+            <!-- 3. 未来教育 -->
+            <div class="card">
+                <span class="card-icon">🎓</span>
+                <h3>未来教育 (Future Education)</h3>
+                <p>.baby 后缀完美契合早教、亲子互动或成长记录平台，为下一代构建通往2030年的知识桥梁。</p>
+            </div>
+            <!-- 4. 家族信托 -->
+            <div class="card">
+                <span class="card-icon">🏛️</span>
+                <h3>家族信托 (Family Trust)</h3>
+                <p>作为家族数字信托的命名，承载财富与精神的双重寄托，寓意家族繁荣长久（999）。</p>
+            </div>
+            <!-- 5. 情感存储 -->
+            <div class="card">
+                <span class="card-icon">💌</span>
+                <h3>情感存储 (Emotional Vault)</h3>
+                <p>打造私密的家庭云空间，存储照片、视频与家书，让爱在数字世界中永不褪色。</p>
+            </div>
+            <!-- 6. 纪念日惊喜 -->
+            <div class="card">
+                <span class="card-icon">🎁</span>
+                <h3>纪念日惊喜 (Anniversary)</h3>
+                <p>一份价值连城的礼物。相比易逝的鲜花，一个顶级寓意域名是每年都在升值的浪漫投资。</p>
+            </div>
+            <!-- 7. 元宇宙家园 -->
+            <div class="card">
+                <span class="card-icon">🏠</span>
+                <h3>元宇宙家园 (Metaverse Home)</h3>
+                <p>在虚拟世界构建属于你们的“爱巢”，2030999.baby 是通往这个温馨虚拟空间的唯一门牌号。</p>
+            </div>
+            <!-- 8. 唯一身份 -->
+            <div class="card">
+                <span class="card-icon">🆔</span>
+                <h3>唯一身份 (Unique Identity)</h3>
+                <p>全球唯一的数字指纹。为新生的宝宝或挚爱注册，锁定在这个AI时代的专属数字尊严。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="price-tag">$100 <span>USD</span></div>
+        <!-- Spaceship Link - opens in new tab -->
+        <a href="https://www.spaceship.com/s/buy/2030999.baby/pXGCw6eNTiAVDNx8" target="_blank" class="buy-btn">
+            立即购买 (Buy Now)
+        </a>
+        <p style="margin-top: 1rem; color: #888; font-size: 0.9rem;">
+            安全交易 · 即时过户 · Spaceship 官方托管
+        </p>
+    </section>
+
+    <footer>
+        <p>联系卖家: <span class="contact-link" onclick="copyEmail()">joshua369x@gmail.com</span></p>
+        <p>© 2026 2030999.baby | All Rights Reserved.</p>
+    </footer>
+
+    <div id="toast" class="tooltip">邮箱已复制! (Email Copied)</div>
+
+    <script>
+        // --- Email Copy Function ---
+        function copyEmail() {
+            const email = "joshua369x@gmail.com";
+            navigator.clipboard.writeText(email).then(() => {
+                const toast = document.getElementById("toast");
+                toast.style.display = "block";
+                setTimeout(() => {
+                    toast.style.display = "none";
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        }
+
+        // --- Canvas Animation: Flowing Numbers "Holding Hands" ---
+        const canvas = document.getElementById('loveCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        let width, height;
+        let particles = [];
+        
+        function resize() {
+            width = canvas.width = canvas.offsetWidth;
+            height = canvas.height = canvas.offsetHeight;
+        }
+        
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor(side) {
+                this.side = side; // 'left' or 'right' stream
+                this.reset();
+            }
+
+            reset() {
+                // Start from bottom corners
+                this.x = this.side === 'left' ? Math.random() * width * 0.3 : width - (Math.random() * width * 0.3);
+                this.y = height + Math.random() * 50;
+                this.speed = 1 + Math.random() * 2;
+                this.size = 10 + Math.random() * 15;
+                this.text = ['2', '0', '3', '9', '♥'][Math.floor(Math.random() * 5)];
+                this.color = `rgba(255, ${70 + Math.random()*100}, ${100 + Math.random()*100}, ${0.3 + Math.random()*0.5})`;
+                this.angle = 0;
+                this.targetX = width / 2 + (this.side === 'left' ? -20 : 20); 
+                this.targetY = height / 2;
+            }
+
+            update() {
+                this.y -= this.speed;
+                
+                // Curve towards center (Visualizing hands reaching out)
+                let progress = 1 - (this.y / height);
+                
+                if (this.side === 'left') {
+                    // Curve from left to center
+                    this.x += Math.sin(progress * Math.PI) * 2; 
+                    if (this.x < width/2 - 50) this.x += 1; 
+                } else {
+                    // Curve from right to center
+                    this.x -= Math.sin(progress * Math.PI) * 2;
+                    if (this.x > width/2 + 50) this.x -= 1;
+                }
+
+                // If they reach the middle height (where hands meet), slow down or fade
+                if (this.y < height / 2) {
+                    this.alpha -= 0.02;
+                }
+
+                if (this.y < -50) {
+                    this.reset();
+                }
+            }
+
+            draw() {
+                ctx.font = `${this.size}px Arial`;
+                ctx.fillStyle = this.color;
+                ctx.fillText(this.text, this.x, this.y);
+            }
+        }
+
+        // Create particles
+        for (let i = 0; i < 150; i++) {
+            particles.push(new Particle('left'));
+            particles.push(new Particle('right'));
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            
+            // Draw implicit "hands" connection point glow
+            let gradient = ctx.createRadialGradient(width/2, height/2, 10, width/2, height/2, 100);
+            gradient.addColorStop(0, "rgba(255, 200, 200, 0.5)");
+            gradient.addColorStop(1, "rgba(255, 255, 255, 0)");
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, width, height);
+
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+    </script>
+</body>
+</html>
